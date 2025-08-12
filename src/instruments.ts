@@ -1,15 +1,17 @@
 import { getFreqFromNote, getNoteFromFreq, Note } from "./notes"
-import { InstrumentType, TuningType } from "./stores/configStore"
+import { InstrumentType, TuningType, StretchTuningType } from "./stores/configStore"
 
 export type InstrumentString = { note: Note; freq: number }
 
 export abstract class Instrument {
   tuning: TuningType
+  stretchTuning: StretchTuningType
   abstract readonly name: InstrumentType
   abstract readonly hasStrings: boolean
 
-  constructor(tuning: TuningType) {
+  constructor(tuning: TuningType, stretchTuning: StretchTuningType = "none") {
     this.tuning = tuning
+    this.stretchTuning = stretchTuning
   }
 
   abstract getStrings(): Note[]
@@ -42,9 +44,9 @@ export class Guitar extends Instrument {
   ]
   stringFreqs: number[] // depends on tuning type
 
-  constructor(tuning: TuningType) {
-    super(tuning)
-    this.stringFreqs = this.stringNotes.map((note) => getFreqFromNote(note, tuning))
+  constructor(tuning: TuningType, stretchTuning: StretchTuningType = "none") {
+    super(tuning, stretchTuning)
+    this.stringFreqs = this.stringNotes.map((note) => getFreqFromNote(note, tuning, stretchTuning))
   }
 
   get name(): InstrumentType {
@@ -85,8 +87,8 @@ export class Chromatic extends Instrument {
     const note = getNoteFromFreq(freq, this.tuning)
     if (!note) return undefined
 
-    // Find frequency of the nearest note
-    const noteFreq = getFreqFromNote(note, this.tuning)
+    // Find frequency of the nearest note with stretch tuning applied
+    const noteFreq = getFreqFromNote(note, this.tuning, this.stretchTuning)
     return { note, freq: noteFreq }
   }
 }

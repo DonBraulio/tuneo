@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { Instrument } from "@/instruments"
 import { getFreqFromNote } from "@/notes"
 import { useConfigStore } from "@/stores/configStore"

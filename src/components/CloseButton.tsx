@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { useTranslation } from "@/configHooks"
 import { HeaderButton } from "@react-navigation/elements"
 import { useNavigation } from "@react-navigation/native"

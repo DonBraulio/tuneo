@@ -3,7 +3,7 @@ import { useSharedValue, useDerivedValue, Easing, cancelAnimation } from "react-
 import { withTiming, withRepeat } from "react-native-reanimated"
 import { Rect, Line, LinearGradient, Group, vec, Points, Mask } from "@shopify/react-native-skia"
 import { useWindowDimensions } from "react-native"
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { useConfigStore } from "@/stores/configStore"
 
 const GRID_COLOR = Colors.bgInactive

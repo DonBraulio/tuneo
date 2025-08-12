@@ -5,7 +5,7 @@ import { Canvas } from "@shopify/react-native-skia"
 import DSPModule from "@/../specs/NativeDSPModule"
 import MicrophoneStreamModule, { AudioBuffer } from "@/../modules/microphone-stream"
 import { AudioModule } from "expo-audio"
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { getTestSignal } from "@/test"
 import MovingGrid from "@/components/MovingGrid"
 import ConfigButton from "@/components/ConfigButton"
@@ -184,11 +184,11 @@ export const Tuneo = () => {
   const instrument: Instrument = useMemo(() => {
     switch (config.instrument) {
       case "guitar":
-        return new Guitar(config.tuning)
+        return new Guitar(config.tuning, config.stretchTuning)
       case "chromatic":
-        return new Chromatic(config.tuning)
+        return new Chromatic(config.tuning, config.stretchTuning)
     }
-  }, [config.instrument, config.tuning])
+  }, [config.instrument, config.tuning, config.stretchTuning])
 
   // Disable manual mode if instrument doesn't support strings
   useEffect(() => {

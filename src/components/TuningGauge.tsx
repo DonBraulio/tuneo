@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { Circle, Group, Line, Paint } from "@shopify/react-native-skia"
 import { useEffect } from "react"
 import { useWindowDimensions } from "react-native"

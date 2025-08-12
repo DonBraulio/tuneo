@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { Group, Path, SkPath, usePathInterpolation } from "@shopify/react-native-skia"
 import { useEffect, useMemo, useState } from "react"
 import { useWindowDimensions } from "react-native"
