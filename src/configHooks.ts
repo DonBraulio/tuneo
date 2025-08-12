@@ -8,6 +8,8 @@ import {
   InstrumentType,
   LANGUAGE_IDS,
   LanguageType,
+  STRETCH_TUNING_IDS,
+  StretchTuningType,
   THEME_IDS,
   ThemeType,
   TUNING_IDS,
@@ -75,6 +77,23 @@ export const useSettingsOptions = () => {
       }
     },
 
+    getStretchTuningName: (stretchTuning: StretchTuningType): string => {
+      switch (stretchTuning) {
+        case "none":
+          return t("stretch_none")
+        case "upright":
+          return t("stretch_upright")
+        case "spinet":
+          return t("stretch_spinet")
+        case "console":
+          return t("stretch_console")
+        case "studio":
+          return t("stretch_studio")
+        case "baby_grand":
+          return t("stretch_baby_grand")
+      }
+    },
+
     getGraphicModeName: (graphics: GraphicsMode): string => {
       switch (graphics) {
         case "high":
@@ -95,6 +114,9 @@ export const useSettingsOptions = () => {
     },
     getTunings: function () {
       return TUNING_IDS.map((id) => ({ id, title: this.getTuningName(id) } as MenuAction))
+    },
+    getStretchTunings: function () {
+      return STRETCH_TUNING_IDS.map((id) => ({ id, title: this.getStretchTuningName(id) } as MenuAction))
     },
     getGraphics: function () {
       return GRAPHIC_MODES.map((id) => ({ id, title: this.getGraphicModeName(id) } as MenuAction))

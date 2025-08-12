@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { InstrumentString } from "@/instruments"
 import { useParagraphBuilder } from "@/paragraphs"
 import { useTranslation } from "@/configHooks"

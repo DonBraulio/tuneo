@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { FormPicker } from "@/components/FormPicker"
 import { useSettingsOptions, useTranslation } from "@/configHooks"
 import { GraphicsMode, LanguageType, ThemeType, useConfigStore } from "@/stores/configStore"

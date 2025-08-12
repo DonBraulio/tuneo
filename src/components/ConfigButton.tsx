@@ -1,6 +1,6 @@
 import React from "react"
 import { Pressable } from "react-native-gesture-handler"
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { Ionicons } from "@expo/vector-icons"
 import { useNavigation } from "@react-navigation/native"
 import { View } from "react-native"

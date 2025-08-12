@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { useTranslation } from "@/configHooks"
 import React from "react"
 import { View, Text, StyleSheet, TouchableOpacity, Linking, Platform } from "react-native"

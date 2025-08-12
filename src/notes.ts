@@ -1,4 +1,5 @@
-import { TuningType } from "./configHooks"
+import { TuningType, StretchTuningType } from "./stores/configStore"
+import { applyStretchTuning } from "./stretchTuning"
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] as const
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -27,7 +28,7 @@ export function getNoteFromFreq(frequency: number, tuning: TuningType): Note | u
 
   // Calculate the number of semitones from reference A4
   const a4_frequency = getReferenceFrequency(tuning)
-  const semitonesFromA4 = 12 * Math.log2(frequency / a4_frequency)
+  const semitonesFromA4 = 12 * (Math.log(frequency / a4_frequency) / Math.LN2)
 
   // Octaves start in C, calculate semitones from C4
   const semitonesFromC4 = Math.round(semitonesFromA4 + 9)
@@ -42,9 +43,11 @@ export function getNoteFromFreq(frequency: number, tuning: TuningType): Note | u
 /**
  * Calculates the frequency of a note given its name and octave.
  * @param note The name and octave of the note.
+ * @param tuning The tuning type
+ * @param stretchTuning The stretch tuning type (optional)
  * @returns The frequency of the note in Hz.
  */
-export function getFreqFromNote(note: Note | undefined, tuning: TuningType): number {
+export function getFreqFromNote(note: Note | undefined, tuning: TuningType, stretchTuning?: StretchTuningType): number {
   if (!note) return 0
 
   const a4_frequency = getReferenceFrequency(tuning)
@@ -53,8 +56,15 @@ export function getFreqFromNote(note: Note | undefined, tuning: TuningType): num
   const noteDistance = NOTE_NAMES.indexOf(note.name) - NOTE_NAMES.indexOf("A")
   const semitonesFromA4 = (note.octave - 4) * 12 + noteDistance
 
-  // freq = ref^(semitones / 12)
-  return a4_frequency * Math.pow(2, semitonesFromA4 / 12)
+  // Calculate base frequency in equal temperament
+  const baseFreq = a4_frequency * Math.pow(2, semitonesFromA4 / 12)
+  
+  // Apply stretch tuning if specified
+  if (stretchTuning) {
+    return applyStretchTuning(baseFreq, stretchTuning)
+  }
+  
+  return baseFreq
 }
 
 /**

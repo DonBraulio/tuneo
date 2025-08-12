@@ -1,12 +1,12 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { Instrument } from "@/instruments"
-import { getTuningFreq, InstrumentType, TuningType, useConfigStore } from "@/stores/configStore"
+import { getTuningFreq, InstrumentType, TuningType, StretchTuningType, useConfigStore } from "@/stores/configStore"
 import { Feather, FontAwesome5, Ionicons } from "@expo/vector-icons"
 import { Linking, Platform, Pressable, Text, useWindowDimensions, View } from "react-native"
 import { Picker } from "./Picker"
 import { MenuAction } from "@react-native-menu/menu"
 import { useMemo } from "react"
-import { useTranslation } from "@/configHooks"
+import { useTranslation, useSettingsOptions } from "@/configHooks"
 
 export const RightButtons = ({
   positionY,
@@ -20,8 +20,11 @@ export const RightButtons = ({
   const setManual = useConfigStore((state) => state.setManual)
   const setInstrument = useConfigStore((state) => state.setInstrument)
   const setTuning = useConfigStore((state) => state.setTuning)
+  const setStretchTuning = useConfigStore((state) => state.setStretchTuning)
   const tuning = useConfigStore((state) => state.tuning)
+  const stretchTuning = useConfigStore((state) => state.stretchTuning)
   const t = useTranslation()
+  const options = useSettingsOptions()
   const btnW = width / 7
   const fontHeight = height / 70
   const fontSize = fontHeight / 1.3
@@ -79,6 +82,52 @@ export const RightButtons = ({
           {
             id: "tuning-type",
             title: t("reference_a4"),
+            displayInline: true,
+            subactions,
+          },
+        ]
+  }, [t])
+
+  const stretchTunings: MenuAction[] = useMemo(() => {
+    const subactions = [
+      {
+        id: "none" as StretchTuningType,
+        title: t("stretch_none"),
+        displayInline: true,
+      },
+      {
+        id: "upright" as StretchTuningType,
+        title: t("stretch_upright"),
+        displayInline: true,
+      },
+      {
+        id: "spinet" as StretchTuningType,
+        title: t("stretch_spinet"),
+        displayInline: true,
+      },
+      {
+        id: "console" as StretchTuningType,
+        title: t("stretch_console"),
+        displayInline: true,
+      },
+      {
+        id: "studio" as StretchTuningType,
+        title: t("stretch_studio"),
+        displayInline: true,
+      },
+      {
+        id: "baby_grand" as StretchTuningType,
+        title: t("stretch_baby_grand"),
+        displayInline: true,
+      },
+    ]
+    // Avoid nested menus in android (collapsed by default)
+    return Platform.OS === "android"
+      ? subactions
+      : [
+          {
+            id: "stretch-tuning-type",
+            title: t("stretch_tuning"),
             displayInline: true,
             subactions,
           },
@@ -191,6 +240,45 @@ export const RightButtons = ({
           </Text>
         </View>
       </Picker>
+
+      {/* Stretch tuning picker - only show for chromatic instrument */}
+      {instrument.name === "chromatic" && (
+        <Picker actions={stretchTunings} onSelect={(value) => setStretchTuning(value as StretchTuningType)} value={stretchTuning}>
+          <View
+            style={{
+              marginLeft: btnSpacing,
+              width: btnW,
+              borderRadius: 10,
+              backgroundColor: Colors.bgActive,
+              borderColor: Colors.secondary,
+              borderWidth: btnBorder,
+              justifyContent: "center",
+              paddingVertical: 10,
+              gap: 3,
+            }}
+          >
+            <Text
+              style={{
+                color: Colors.primary,
+                fontSize: fontSize * 0.8,
+                textAlign: "center",
+              }}
+            >
+              {t("stretch_tuning")}
+            </Text>
+            <Text
+              style={{
+                color: stretchTuning === "none" ? Colors.ok : Colors.warn,
+                fontSize: fontSize,
+                textAlign: "center",
+                fontWeight: "600",
+              }}
+            >
+              {options.getStretchTuningName(stretchTuning)}
+            </Text>
+          </View>
+        </Picker>
+      )}
 
       <Pressable
         onPress={async () => {

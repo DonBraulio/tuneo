@@ -1,4 +1,4 @@
-import Colors from "@/colors"
+import Colors from "@/Colors"
 import { MenuAction, MenuView } from "@react-native-menu/menu"
 import { ReactNode } from "react"
 import { Appearance, Platform } from "react-native"
